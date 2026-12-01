@@ -1,25 +1,26 @@
-# node_modules/
-# target/
-# _out/
-# gen/
-# .cds/
+node_modules/
+target/
+_out/
+gen/
+.cds/
 
-# .cdsrc-private.json
-# default-*.json
-# *.sqlite
+.cdsrc-private.json
+default-*.json
+*.sqlite
+compiled-model.json
 
-# # MTA
-# mta_archives/
-# *_mta_build_tmp
-# *.mtar
+# MTA
+mta_archives/
+*_mta_build_tmp
+*.mtar
 
-# # Other
-# .DS_Store
-# # Local SQLite database
-# *.sqlite
-# *.sqlite-wal
-# *.sqlite-shm
-# *.sqlite-journal
+# Other
+.DS_Store
+# Local SQLite database
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
 
-# # @cap-js/cds-typer
-# @cds-models
+# @cap-js/cds-typer
+@cds-models
