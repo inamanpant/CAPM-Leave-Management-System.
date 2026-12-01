@@ -1,0 +1,90 @@
+<mvc:View
+    controllerName="hr.leavemanagement.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <VBox fitContainer="true">
+
+        <!-- Application Header -->
+<!-- Fiori Tile Navigation -->
+
+<HBox
+    class="tileNavigation"
+    width="100%"
+    wrap="Wrap"
+    alignItems="Center"
+    justifyContent="Center">
+
+    <!-- Apply Leave Tile -->
+
+    <GenericTile
+        id="applyLeaveTile"
+        header="Apply Leave"
+        subheader="Submit a request"
+        frameType="OneByOne"
+        press=".onApplyLeavePress"
+        class="navigationTile activeTile">
+
+        <tileContent>
+
+            <TileContent>
+
+                <content>
+
+                    <ImageContent
+                        src="sap-icon://calendar"/>
+
+                </content>
+
+            </TileContent>
+
+        </tileContent>
+
+    </GenericTile>
+
+    <!-- Dashboard Tile -->
+
+    <GenericTile
+        id="dashboardTile"
+        header="Dashboard"
+        subheader="Track and manage leaves"
+        frameType="OneByOne"
+        press=".onDashboardPress"
+        class="navigationTile">
+
+        <tileContent>
+
+            <TileContent>
+
+                <content>
+
+                    <ImageContent
+                        src="sap-icon://business-objects-experience"/>
+
+                </content>
+
+            </TileContent>
+
+        </tileContent>
+
+    </GenericTile>
+
+</HBox>
+
+        <!-- Router Container -->
+
+        <App id="app">
+
+            <layoutData>
+                <FlexItemData
+                    growFactor="1"
+                    shrinkFactor="1"
+                    baseSize="0%"/>
+            </layoutData>
+
+        </App>
+
+    </VBox>
+
+</mvc:View>

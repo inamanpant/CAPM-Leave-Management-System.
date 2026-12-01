@@ -1,0 +1,24 @@
+@baseUrl = http://localhost:4004/odata/v4/dashboard
+
+### Get employee dashboard
+GET {{baseUrl}}/getDashboard(employeeCode='EMP003')
+
+
+### Get manager dashboard
+GET {{baseUrl}}/getDashboard(employeeCode='EMP002')
+
+
+### Get employee's own leave requests
+GET {{baseUrl}}/getMyRequests(employeeCode='EMP003')
+
+
+### Get incoming manager approvals
+GET {{baseUrl}}/getPendingApprovals(employeeCode='EMP002')
+
+
+### Get individual leave balances
+GET {{baseUrl}}/LeaveBalances?$filter=employee_ID eq 10000000-0000-4000-8000-000000000003
+
+
+### Test invalid employee
+GET {{baseUrl}}/getDashboard(employeeCode='EMP999')

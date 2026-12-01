@@ -1,0 +1,5 @@
+ID,code,name,description,annualQuota,isActive
+20000000-0000-4000-8000-000000000001,CL,Casual Leave,Personal commitments,12,true
+20000000-0000-4000-8000-000000000002,SL,Sick Leave,Medical reasons,10,true
+20000000-0000-4000-8000-000000000003,EL,Earned Leave,Planned vacations,15,true
+20000000-0000-4000-8000-000000000004,LWP,Leave Without Pay,Unpaid leave,0,true

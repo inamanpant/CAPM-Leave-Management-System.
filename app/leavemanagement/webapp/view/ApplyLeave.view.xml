@@ -1,0 +1,213 @@
+<mvc:View
+    controllerName="hr.leavemanagement.controller.ApplyLeave"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <Page showHeader="false">
+
+        <VBox class="leavePage">
+
+            <!-- <Title
+                text="Apply for Leave"
+                level="H1"
+                class="pageTitle"/>
+
+            <Text
+                text="Submit a leave request to your reporting manager."
+                class="sapUiSmallMarginBottom"/> -->
+
+            <!-- Employee Information -->
+
+            <VBox class="formCard">
+
+                <Title
+                    text="Employee Information"
+                    level="H3"/>
+
+                <Label
+                    text="Employee Code"
+                    required="true"
+                    class="sapUiSmallMarginTop"/>
+
+                <HBox alignItems="Center">
+
+                    <Input
+                        id="employeeCodeInput"
+                        value="{form>/employeeCode}"
+                        placeholder="Enter employee code"
+                        liveChange=".onEmployeeCodeChange"
+                        submit=".onValidateEmployee"
+                        width="15rem"/>
+
+                    <Button
+                        text="Validate"
+                        type="Emphasized"
+                        press=".onValidateEmployee"
+                        class="sapUiTinyMarginBegin"/>
+
+                </HBox>
+
+                <MessageStrip
+                    text="Employee validated successfully"
+                    type="Success"
+                    showIcon="true"
+                    visible="{form>/employeeValidated}"
+                    class="sapUiSmallMarginTop"/>
+
+                <VBox
+                    visible="{form>/employeeValidated}"
+                    class="sapUiSmallMarginTop">
+
+                    <HBox wrap="Wrap">
+
+                        <VBox class="employeeDetail">
+                            <Label text="Employee Name"/>
+                            <Text text="{form>/employeeName}"/>
+                        </VBox>
+
+                        <VBox class="employeeDetail">
+                            <Label text="Department"/>
+                            <Text text="{form>/department}"/>
+                        </VBox>
+
+                        <VBox class="employeeDetail">
+                            <Label text="Designation"/>
+                            <Text text="{form>/designation}"/>
+                        </VBox>
+
+                        <VBox class="employeeDetail">
+                            <Label text="Reporting Manager"/>
+                            <Text text="{form>/managerName}"/>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+            </VBox>
+
+            <!-- Leave Details -->
+
+            <VBox
+                class="formCard"
+                visible="{form>/employeeValidated}">
+
+                <Title
+                    text="Leave Details"
+                    level="H3"/>
+
+                <Label
+                    text="Leave Type"
+                    required="true"
+                    class="sapUiSmallMarginTop"/>
+
+                <Select
+                    id="leaveTypeSelect"
+                    selectedKey="{form>/leaveTypeCode}"
+                    forceSelection="false"
+                    change=".onLeaveTypeChange"
+                    width="100%"
+                    items="{
+                        path: '/LeaveTypes',
+                        filters: [{
+                            path: 'isActive',
+                            operator: 'EQ',
+                            value1: true
+                        }]
+                    }">
+
+                    <core:Item
+                        key="{code}"
+                        text="{name}"/>
+
+                </Select>
+
+                <ObjectStatus
+                    title="Available Balance"
+                    text="{form>/availableBalance}"
+                    state="Success"
+                    class="sapUiSmallMarginTop"/>
+
+                <!-- Dates -->
+
+                <HBox wrap="Wrap">
+
+                    <VBox class="dateField">
+
+                        <Label
+                            text="Start Date"
+                            required="true"/>
+
+                        <DatePicker
+                            id="startDate"
+                            value="{form>/startDate}"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd MMM yyyy"
+                            change=".onDateChange"
+                            width="100%"/>
+
+                    </VBox>
+
+                    <VBox class="dateField">
+
+                        <Label
+                            text="End Date"
+                            required="true"/>
+
+                        <DatePicker
+                            id="endDate"
+                            value="{form>/endDate}"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd MMM yyyy"
+                            change=".onDateChange"
+                            width="100%"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <ObjectStatus
+                    title="Total Leave Duration"
+                    text="{= ${form>/totalDays} + ' days' }"
+                    state="Information"
+                    class="sapUiSmallMarginTop"/>
+
+                <Label
+                    text="Reason for Leave"
+                    required="true"
+                    class="sapUiSmallMarginTop"/>
+
+                <TextArea
+                    value="{form>/reason}"
+                    placeholder="Enter your reason for leave"
+                    rows="4"
+                    maxLength="500"
+                    showExceededText="true"
+                    width="100%"/>
+
+                <!-- Form Actions -->
+
+                <HBox
+                    justifyContent="End"
+                    class="sapUiSmallMarginTop">
+
+                    <Button
+                        text="Reset"
+                        press=".onReset"/>
+
+                    <Button
+                        text="Submit Request"
+                        type="Emphasized"
+                        press=".onSubmitLeave"
+                        class="sapUiTinyMarginBegin"/>
+
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+
+    </Page>
+
+</mvc:View>

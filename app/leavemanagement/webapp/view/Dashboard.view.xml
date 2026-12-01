@@ -1,0 +1,508 @@
+<mvc:View
+    controllerName="hr.leavemanagement.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page showHeader="false">
+
+        <VBox class="dashboardPage">
+
+            <!-- Page Heading -->
+
+            <!-- <Title
+                text="Leave Management Dashboard"
+                level="H1"/>
+
+            <Text
+                text="View your leave balances, requests and pending approvals."
+                class="sapUiSmallMarginBottom"/> -->
+
+            <!-- Employee Search -->
+
+            <VBox class="formCard">
+
+                <Title
+                    text="Employee Search"
+                    level="H3"/>
+
+                <Label
+                    text="Employee Code"
+                    labelFor="dashboardEmployeeCode"/>
+
+                <HBox
+                    alignItems="Center"
+                    wrap="Wrap">
+
+                    <Input
+                        id="dashboardEmployeeCode"
+                        placeholder="Enter employee code"
+                        value="{stats>/employeeCode}"
+                        submit=".onSearchEmployee"
+                        liveChange=".onEmployeeCodeChange"
+                        width="16rem"
+                        class="sapUiTinyMarginEnd"/>
+
+                    <Button
+                        text="Search Employee"
+                        icon="sap-icon://search"
+                        type="Emphasized"
+                        press=".onSearchEmployee"/>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- Dashboard Content -->
+
+            <VBox visible="{stats>/employeeFound}">
+
+                <!-- Employee Information -->
+
+                <HBox
+                    class="formCard"
+                    alignItems="Center">
+
+                    <Avatar
+                        displaySize="L"
+                        icon="sap-icon://employee"
+                        class="sapUiSmallMarginEnd"/>
+
+                    <VBox>
+
+                        <Title
+                            text="{stats>/employeeName}"
+                            level="H2"/>
+
+                        <Text
+                            text="{stats>/employeeCode}"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <!-- Statistics Cards -->
+
+                <HBox
+                    wrap="Wrap"
+                    class="dashboardStatsRow">
+
+                    <!-- Available Balance -->
+
+                    <VBox class="dashboardStatCard">
+
+                        <Text text="Available Balance"/>
+
+                        <Title
+                            text="{= ${stats>/availableBalance} + ' days' }"
+                            level="H1"/>
+
+                        <ObjectStatus
+                            text="Current year"
+                            state="Success"
+                            icon="sap-icon://calendar"/>
+
+                    </VBox>
+
+                    <!-- Pending Requests -->
+
+                    <VBox class="dashboardStatCard">
+
+                        <Text text="Pending Requests"/>
+
+                        <Title
+                            text="{stats>/pendingRequests}"
+                            level="H1"/>
+
+                        <ObjectStatus
+                            text="Awaiting approval"
+                            state="Warning"
+                            icon="sap-icon://pending"/>
+
+                    </VBox>
+
+                    <!-- Approved Requests -->
+
+                    <VBox class="dashboardStatCard">
+
+                        <Text text="Approved Requests"/>
+
+                        <Title
+                            text="{stats>/approvedRequests}"
+                            level="H1"/>
+
+                        <ObjectStatus
+                            text="Approved applications"
+                            state="Success"
+                            icon="sap-icon://accept"/>
+
+                    </VBox>
+
+                    <!-- Rejected Requests -->
+
+                    <VBox class="dashboardStatCard">
+
+                        <Text text="Rejected Requests"/>
+
+                        <Title
+                            text="{stats>/rejectedRequests}"
+                            level="H1"/>
+
+                        <ObjectStatus
+                            text="Rejected applications"
+                            state="Error"
+                            icon="sap-icon://decline"/>
+
+                    </VBox>
+
+                </HBox>
+        <VBox class="formCard">
+
+            <Title
+                text="Leave Balance Breakdown"
+                level="H2"
+                class="sapUiSmallMarginBottom"/>
+
+            <Table
+                items="{stats>/leaveBalances}"
+                noDataText="No leave balances allocated">
+
+                <columns>
+
+                    <Column>
+                        <Text text="Leave Type"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Allocated Days"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Used Days"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Available Days"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Utilization"/>
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{stats>leaveType/name}"/>
+
+                            <ObjectNumber
+                                number="{stats>allocatedDays}"
+                                unit="days"/>
+
+                            <ObjectNumber
+                                number="{stats>usedDays}"
+                                unit="days"/>
+
+                            <ObjectNumber
+                                number="{stats>availableDays}"
+                                unit="days"
+                                state="Success"/>
+
+                            <ProgressIndicator
+                                percentValue="{stats>utilization}"
+                                displayValue="{= ${stats>utilization} + '%' }"
+                                state="Information"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </VBox>
+        <!-- My Leave Requests -->
+
+<VBox class="formCard" width="100%">
+
+    <Title
+        text="My Leave Requests"
+        level="H2"
+        class="sapUiSmallMarginBottom"/>
+
+    <Table
+        width="100%"
+        autoPopinMode="true"
+        contextualWidth="Auto"
+        popinLayout="Block"
+        fixedLayout="true"
+        items="{stats>/myRequests}"
+        noDataText="No leave requests found"
+        growing="true"
+        growingThreshold="10"
+        class="responsiveTable">
+
+        <columns>
+
+            <Column
+                importance="High"
+                width="8rem">
+                <Text text="Leave Type"/>
+            </Column>
+
+            <Column
+                importance="Medium"
+                width="7rem">
+                <Text text="Start Date"/>
+            </Column>
+
+            <Column
+                importance="Medium"
+                width="7rem">
+                <Text text="End Date"/>
+            </Column>
+
+            <Column
+                importance="High"
+                width="5rem">
+                <Text text="Duration"/>
+            </Column>
+
+            <Column
+                importance="Low"
+                width="10rem">
+                <Text text="Reason"/>
+            </Column>
+
+            <Column
+                importance="Medium"
+                width="9rem">
+                <Text text="Reporting Manager"/>
+            </Column>
+
+            <Column
+                importance="High"
+                width="7rem">
+                <Text text="Status"/>
+            </Column>
+
+            <Column
+                importance="Low"
+                width="10rem">
+                <Text text="Manager Remark"/>
+            </Column>
+
+        </columns>
+
+        <items>
+
+            <ColumnListItem vAlign="Middle">
+
+                <cells>
+
+                    <Text
+                        text="{stats>leaveType/name}"
+                        wrapping="true"/>
+
+                    <Text
+                        text="{stats>startDate}"
+                        wrapping="true"/>
+
+                    <Text
+                        text="{stats>endDate}"
+                        wrapping="true"/>
+
+                    <ObjectNumber
+                        number="{stats>totalDays}"
+                        unit="days"/>
+
+                    <Text
+                        text="{stats>reason}"
+                        wrapping="true"/>
+
+                    <Text
+                        text="{= ${stats>manager/firstName} + ' ' + ${stats>manager/lastName} }"
+                        wrapping="true"/>
+
+                    <ObjectStatus
+                        text="{stats>status}"
+                        state="{
+                            path: 'stats>status',
+                            formatter: '.formatStatus'
+                        }"/>
+
+                    <Text
+                        text="{= ${stats>managerRemark} || '—' }"
+                        wrapping="true"/>
+
+                </cells>
+
+            </ColumnListItem>
+
+        </items>
+
+    </Table>
+
+</VBox>
+          <!-- Managerial Approvals -->
+
+<VBox class="formCard" width="100%">
+
+    <Title
+        text="Managerial Approvals"
+        level="H2"/>
+
+    <ObjectNumber
+        number="{stats>/pendingApprovals}"
+        unit="pending approvals"
+        state="Warning"
+        class="sapUiSmallMarginBottom"/>
+
+    <Text
+        text="Review leave requests assigned to you."
+        class="sapUiSmallMarginBottom"/>
+
+    <Table
+        width="100%"
+        autoPopinMode="true"
+        contextualWidth="Auto"
+        popinLayout="Block"
+        fixedLayout="true"
+        items="{stats>/incomingRequests}"
+        noDataText="No pending approval requests"
+        growing="true"
+        growingThreshold="10"
+        class="approvalTable">
+
+        <columns>
+
+            <Column
+                importance="High"
+                width="10rem">
+                <Text text="Employee"/>
+            </Column>
+
+            <Column
+                importance="High"
+                width="7rem">
+                <Text text="Leave Type"/>
+            </Column>
+
+            <Column
+                importance="Medium"
+                width="7rem">
+                <Text text="Start Date"/>
+            </Column>
+
+            <Column
+                importance="Medium"
+                width="7rem">
+                <Text text="End Date"/>
+            </Column>
+
+            <Column
+                importance="High"
+                width="5rem">
+                <Text text="Duration"/>
+            </Column>
+
+            <Column
+                importance="Low"
+                width="10rem">
+                <Text text="Reason"/>
+            </Column>
+
+            <Column
+                importance="Low"
+                width="12rem">
+                <Text text="Manager Remark"/>
+            </Column>
+
+            <Column
+                importance="Medium"
+                width="12rem">
+                <Text text="Actions"/>
+            </Column>
+
+        </columns>
+
+        <items>
+
+            <ColumnListItem vAlign="Middle">
+
+                <cells>
+
+                    <ObjectIdentifier
+                        title="{= ${stats>employee/firstName} + ' ' + ${stats>employee/lastName} }"
+                        text="{stats>employee/employeeCode}"/>
+
+                    <Text
+                        text="{stats>leaveType/name}"
+                        wrapping="true"/>
+
+                    <Text
+                        text="{stats>startDate}"
+                        wrapping="true"/>
+
+                    <Text
+                        text="{stats>endDate}"
+                        wrapping="true"/>
+
+                    <ObjectNumber
+                        number="{stats>totalDays}"
+                        unit="days"/>
+
+                    <Text
+                        text="{stats>reason}"
+                        wrapping="true"/>
+
+                    <TextArea
+                        value="{stats>managerRemark}"
+                        placeholder="Enter remark"
+                        maxLength="500"
+                        width="100%"
+                        rows="2"
+                        growing="true"
+                        growingMaxLines="4"/>
+
+                    <HBox
+                        wrap="Wrap"
+                        alignItems="Center"
+                        class="approvalActions">
+
+                        <Button
+                            text="Approve"
+                            type="Accept"
+                            icon="sap-icon://accept"
+                            press=".onApproveLeave"/>
+
+                        <Button
+                            text="Reject"
+                            type="Reject"
+                            icon="sap-icon://decline"
+                            press=".onRejectLeave"/>
+
+                    </HBox>
+
+                </cells>
+
+            </ColumnListItem>
+
+        </items>
+
+    </Table>
+
+</VBox>
+
+            </VBox>
+
+        </VBox>
+
+    </Page>
+
+</mvc:View>
